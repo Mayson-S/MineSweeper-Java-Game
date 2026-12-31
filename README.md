@@ -80,26 +80,49 @@ The game is won when all mines on one board are discovered, or all its safe cell
 
 ## Run locally
 
-Requires **JDK 17 or newer**. Run all commands from the repository root.
+### Requirements
+- Java Development Kit (JDK) 17 or newer.
+- Git (to clone the repository).
+
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/Mayson-S/MineSweeper-Java-Game.git
 cd MineSweeper-Java-Game
 ```
 
-Linux / macOS:
+### 2. Compile the source code
+
+**Linux / macOS:**
 
 ```bash
+mkdir -p out
 javac -encoding UTF-8 -d out $(find src -name '*.java')
-java -cp out:src view.FirstScreen
 ```
 
-Windows PowerShell:
+**Windows PowerShell:**
 
 ```powershell
-javac -encoding UTF-8 -d out (Get-ChildItem -Recurse src -Filter *.java).FullName
+New-Item -ItemType Directory -Force out | Out-Null
+$files = Get-ChildItem -Recurse src -Filter *.java | ForEach-Object { $_.FullName }
+javac -encoding UTF-8 -d out $files
+```
+
+### 3. Run the game
+
+**Linux / macOS:**
+
+```bash
+java -cp "out:src" view.FirstScreen
+```
+
+**Windows PowerShell:**
+
+```powershell
 java -cp "out;src" view.FirstScreen
 ```
+
+Run all commands from the repository root directory.
 
 ## Tests
 
