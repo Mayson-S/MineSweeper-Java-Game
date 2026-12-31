@@ -78,6 +78,16 @@ On your turn, reveal a cell (left-click) or flag it (right-click). A safe reveal
 
 The game is won when all mines on one board are discovered, or all its safe cells are revealed. It is lost when the hearts run out or the score reaches the limit.
 
+## 🎮 Download & Play
+
+Download the ready-to-run Java game:
+
+[⬇️ Download Mine Sweeper – Version 1.0](https://github.com/Mayson-S/MineSweeper-Java-Game/releases/tag/v1.0)
+
+**Requirements:** Java 17 or later.
+
+No source code compilation required.
+
 ## Run locally
 
 ### Requirements
