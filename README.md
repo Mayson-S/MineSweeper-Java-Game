@@ -104,8 +104,3 @@ java -cp "out;src" view.FirstScreen
 ## Tests
 
 The tests in `test/` use JUnit 4 and JUnit 5. There is no Maven or Gradle setup yet, so add both libraries in your IDE before running them.
-
-## Known limitations
-
-- On Hard, reaching the -60 score limit does not currently end the game.
-- Some tests fail: a few depend on random board layouts or on a question being loaded first.
