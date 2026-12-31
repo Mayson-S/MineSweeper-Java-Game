@@ -1,96 +1,111 @@
-# Mine Sweeper – Java Desktop Game
+# Mine Sweeper: Two-Player Java Desktop Game
 
-A two-player desktop Minesweeper game built with **Java Swing**. It combines classic mine detection with question-based gameplay, configurable difficulty, player turns, scoring, and game-history features.
+A cooperative take on Minesweeper built with **Java Swing**. Two players alternate turns on separate boards while sharing one score and one pool of hearts, with question cells, surprise cells and hints. Developed as a team project.
 
-## Features
+## Gallery
 
-- Two-player gameplay with alternating turns.
-- Easy, Medium, and Hard difficulty levels.
-- Mine detection, cell revealing, and flagging.
-- Question-based cells and a question-management interface.
-- Player scoring, shared lives, and end-of-game result screens.
-- Game rules and game-history screens.
-- Background music controls.
+<table>
+<tr>
+<td width="50%" valign="top"><a href="screenshots/main-menu.png"><img src="screenshots/main-menu.png" alt="Main menu" width="100%"></a><br><b>Main menu</b><br>Start a game, open the game history or manage questions.</td>
+<td width="50%" valign="top"><a href="screenshots/new-game.png"><img src="screenshots/new-game.png" alt="New game" width="100%"></a><br><b>New game</b><br>Enter both player names and choose a difficulty.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="screenshots/game-board.png"><img src="screenshots/game-board.png" alt="Two-board gameplay" width="100%"></a><br><b>Two-board gameplay</b><br>Players take turns on separate boards with shared score and hearts.</td>
+<td width="50%" valign="top"><a href="screenshots/hint.png"><img src="screenshots/hint.png" alt="Hint" width="100%"></a><br><b>Hint</b><br>Once per player: the number of mines in a highlighted row or column.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="screenshots/question-confirm.png"><img src="screenshots/question-confirm.png" alt="Question cell" width="100%"></a><br><b>Question cell</b><br>A question costs points and must be confirmed first.</td>
+<td width="50%" valign="top"><a href="screenshots/question-feedback.png"><img src="screenshots/question-feedback.png" alt="Answer feedback" width="100%"></a><br><b>Answer feedback</b><br>The answer changes score and hearts.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="screenshots/surprise.png"><img src="screenshots/surprise.png" alt="Surprise cell" width="100%"></a><br><b>Surprise cell</b><br>Pay to open a random good or bad surprise.</td>
+<td width="50%" valign="top"><a href="screenshots/score-warning.png"><img src="screenshots/score-warning.png" alt="Negative score warning" width="100%"></a><br><b>Negative score warning</b><br>Players are warned when the shared score drops below zero.</td>
+</tr>
+</table>
 
-## Screenshots
+<details>
+<summary><b>End of game and rules</b></summary>
 
-The supplied archive did not contain separate screenshots. Add genuine screenshots captured from the running application to `screenshots/` and uncomment/update the examples below.
+<table>
+<tr>
+<td width="50%" valign="top"><a href="screenshots/victory.jpg"><img src="screenshots/victory.jpg" alt="Victory" width="100%"></a><br><b>Victory</b><br>Remaining hearts are converted into bonus points.</td>
+<td width="50%" valign="top"><a href="screenshots/defeat-hearts.jpg"><img src="screenshots/defeat-hearts.jpg" alt="Out of hearts" width="100%"></a><br><b>Out of hearts</b><br>The shared hearts have run out.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="screenshots/defeat-score.png"><img src="screenshots/defeat-score.png" alt="Score limit reached" width="100%"></a><br><b>Score limit reached</b><br>The shared score reached the negative limit.</td>
+<td width="50%" valign="top"><a href="screenshots/game-rules.png"><img src="screenshots/game-rules.png" alt="Game rules" width="100%"></a><br><b>Game rules</b><br>The rules are available inside the game.</td>
+</tr>
+</table>
 
-<!--
-| Main menu | Game board |
-|:---:|:---:|
-| ![Main menu](screenshots/main-menu.png) | ![Game board](screenshots/game-board.png) |
+</details>
 
-| Question manager | Results |
-|:---:|:---:|
-| ![Question manager](screenshots/question-manager.png) | ![Results](screenshots/results.png) |
--->
+<details>
+<summary><b>Question management</b></summary>
 
-## Technology Stack
+<table>
+<tr>
+<td width="50%" valign="top"><a href="screenshots/question-manager.png"><img src="screenshots/question-manager.png" alt="Question manager" width="100%"></a><br><b>Question manager</b><br>Password-protected screen to browse and search questions.</td>
+<td width="50%" valign="top"><a href="screenshots/add-question.png"><img src="screenshots/add-question.png" alt="Add a question" width="100%"></a><br><b>Add a question</b><br>Four options, a difficulty level and the correct answer.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="screenshots/edit-question.png"><img src="screenshots/edit-question.png" alt="Edit a question" width="100%"></a><br><b>Edit a question</b><br>Input is validated and duplicate IDs are rejected.</td>
+<td width="50%" valign="top"><a href="screenshots/delete-questions.png"><img src="screenshots/delete-questions.png" alt="Delete questions" width="100%"></a><br><b>Delete questions</b><br>Select and remove one or more questions.</td>
+</tr>
+</table>
 
-- Java (source uses modern switch expressions; use **JDK 17 or newer**)
-- Java Swing / AWT for the desktop user interface
-- Java Sound API for audio playback
-- Object-oriented design with Model, View, and Controller packages
-- JUnit-based test sources (both JUnit 4 and JUnit 5 imports are present)
+</details>
 
-## Project Structure
+## Highlights
 
-```text
-MineSweeper/
-├── src/
-│   ├── Model/          # Game domain, board, cells, and game data
-│   ├── controller/     # Game and question-management logic
-│   ├── view/           # Swing screens and UI components
-│   └── resource/       # Images, audio, and question data
-├── test/               # Automated test source files
-├── screenshots/        # Application screenshots for this README
-├── Questions.csv       # Editable question bank
-└── README.md
-```
+- **Layered structure:** `Model`, `controller` and `view` packages.
+- **Object-oriented design:** a polymorphic `Cell` hierarchy and a `CellFactory`.
+- **Persistence:** a CSV question bank and a game history file.
+- **Testing:** JUnit test classes for game creation, flags, questions and input validation.
 
-## Run Locally
+## How to play
 
-### Requirements
+On your turn, reveal a cell (left-click) or flag it (right-click). A safe reveal or a correct flag earns points, a wrong flag costs 3 points, and revealing a mine costs a heart. Triggering an already flagged cell removes the flag and reveals it.
 
-- JDK 17 or newer
-- A desktop environment that supports Java Swing
+| | Easy | Medium | Hard |
+|---|:---:|:---:|:---:|
+| Board size | 9×9 | 13×13 | 16×16 |
+| Mines per board | 10 | 26 | 44 |
+| Question / surprise cells | 6 / 2 | 7 / 3 | 11 / 4 |
+| Starting hearts (maximum 10) | 10 | 8 | 6 |
+| Question / surprise cost | 5 | 8 | 12 |
+| Surprise points (+/-) | 8 | 12 | 16 |
+| Negative score limit | -30 | -40 | -60 |
 
-### Compile
+The game is won when all mines on one board are discovered, or all its safe cells are revealed. It is lost when the hearts run out or the score reaches the limit.
 
-From the repository root:
+## Run locally
+
+Requires **JDK 17 or newer**. Run all commands from the repository root.
 
 ```bash
-mkdir -p out
+git clone https://github.com/Mayson-S/MineSweeper-Java-Game.git
+cd MineSweeper-Java-Game
+```
+
+Linux / macOS:
+
+```bash
 javac -encoding UTF-8 -d out $(find src -name '*.java')
-```
-
-### Launch
-
-Linux/macOS:
-
-```bash
 java -cp out:src view.FirstScreen
 ```
 
-Windows Command Prompt:
+Windows PowerShell:
 
-```bat
-java -cp out;src view.FirstScreen
+```powershell
+javac -encoding UTF-8 -d out (Get-ChildItem -Recurse src -Filter *.java).FullName
+java -cp "out;src" view.FirstScreen
 ```
-
-Keep `src/resource/` available on the runtime classpath because the application loads images and audio from `/resource/`.
 
 ## Tests
 
-Test source files are in `test/`. They use both JUnit 4 and JUnit 5 APIs, so configure the corresponding JUnit dependencies in your IDE or build system before running them. The supplied archive does not include a reproducible Maven or Gradle test configuration; test execution is not claimed as verified.
+The tests in `test/` use JUnit 4 and JUnit 5. There is no Maven or Gradle setup yet, so add both libraries in your IDE before running them.
 
-## Notes
+## Known limitations
 
-- `src/resource/history.txt` is intentionally initialized empty. The supplied archive contained historical player names and game records; those records were excluded from this public portfolio version.
-- Review the licensing and ownership of bundled audio and image assets before making the repository public.
-- Compiled `.class` files, IDE-specific build output, and the prebuilt JAR are excluded. Generate build artifacts locally.
-
-## Author
-
-Add your preferred name and professional links here before publishing.
+- On Hard, reaching the -60 score limit does not currently end the game.
+- Some tests fail: a few depend on random board layouts or on a question being loaded first.
